@@ -11,7 +11,7 @@ import {
   type SearchParams,
   StatusBadge,
 } from "@/components/common";
-import { EnumSelect } from "@/components/fields";
+import { EnumSelect, UuidFilter } from "@/components/fields";
 import { FilterBar, FilterField } from "@/components/filter-bar";
 import { Input } from "@/components/ui/input";
 import {
@@ -30,6 +30,7 @@ import { date, money } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { requestToday } from "@/lib/today";
 import type { Tenancy } from "@/lib/types";
+import { isUuid } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Tenancies" };
 
@@ -56,10 +57,13 @@ async function TenancyList({
 }) {
   const session = await requireSession();
   const sp = await searchParams;
+  const roomId = param(sp, "roomId");
+  const validRoomId = isUuid(roomId) ? roomId : undefined;
   const response = await api<Tenancy[]>("/tenancies", {
     query: {
       status: param(sp, "status"),
-      roomId: param(sp, "roomId"),
+      searchTerm: param(sp, "searchTerm"),
+      roomId: validRoomId,
       sortBy: param(sp, "sortBy"),
       sortOrder: param(sp, "sortOrder"),
       page: param(sp, "page"),
@@ -79,13 +83,20 @@ async function TenancyList({
             defaultValue={param(sp, "status") ?? ""}
           />
         </FilterField>
-        <FilterField label="Room ID" htmlFor="roomId" className="w-72">
+        <FilterField label="Search" htmlFor="searchTerm">
           <Input
-            id="roomId"
-            name="roomId"
-            defaultValue={param(sp, "roomId")}
-            placeholder="Paste an ID (optional)"
+            id="searchTerm"
+            name="searchTerm"
+            defaultValue={param(sp, "searchTerm")}
+            placeholder="Room or tenant name"
           />
+        </FilterField>
+        <FilterField
+          label="Room UUID (optional)"
+          htmlFor="roomId"
+          className="w-72"
+        >
+          <UuidFilter id="roomId" name="roomId" defaultValue={validRoomId} />
         </FilterField>
         <FilterField label="Sort by" htmlFor="sortBy">
           <EnumSelect
@@ -104,6 +115,12 @@ async function TenancyList({
           />
         </FilterField>
       </FilterBar>
+
+      {roomId && !validRoomId ? (
+        <p role="alert" className="text-sm text-destructive">
+          The room UUID filter is invalid, so it was ignored.
+        </p>
+      ) : null}
 
       {!response.success ? (
         <ApiError statusCode={response.statusCode} message={response.message} />

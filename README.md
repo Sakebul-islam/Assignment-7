@@ -8,9 +8,10 @@ Built for the Programming Hero Level 2 B7A7 assignment (project #6, student ID L
 
 | | |
 |---|---|
-| Live frontend | _add after deploying to Vercel_ |
-| Live API | https://roommate-hub-backend.vercel.app/api/v1 |
+| Live frontend | https://roommate-hub-frontend.vercel.app/ |
+| Live API | https://assignment-hub-api.vercel.app/api/v1 |
 | API documentation (Postman) | https://documenter.getpostman.com/view/43098158/2sBYPwWWtg |
+| Frontend repository | https://github.com/Sakebul-islam/Assignment-7 |
 | Backend repository | https://github.com/Sakebul-islam/Assignment-6 |
 
 ### Demo accounts
@@ -35,7 +36,7 @@ Passwords are shared through the submission form, not in this repository.
 | Data | Server Components + Server Actions with native Next.js caching; the API is called only from the server |
 | Client state | Zustand (dashboard drawer, "new property" wizard draft) |
 | Charts | Recharts (admin stats, owner earnings) |
-| Auth | JWT access and refresh tokens in httpOnly cookies, rotated by `src/proxy.ts`; Google sign-in |
+| Auth | JWT access and refresh tokens in httpOnly cookies, rotated by `src/proxy.ts`; email OTP verification; Google sign-in |
 | Payments | Stripe Checkout (test mode) with success and cancel pages |
 | Images | `next/image` with Cloudinary and a drag-and-drop uploader |
 | Tooling | Biome, Bun |
@@ -55,7 +56,7 @@ Routes under `/dashboard/admin` are admin-only and `/dashboard/earnings` is owne
 | Area | Routes |
 |---|---|
 | Public | `/`, `/rooms`, `/rooms/[id]`, `/properties`, `/properties/[id]`, `/how-it-works`, `/about`, `/faq`, `/contact` |
-| Auth | `/login` (with one-click demo login), `/register` |
+| Auth | `/login` (with one-click demo login), `/register`, `/register/verify` |
 | Tenant | `/dashboard`, `/dashboard/applications`, `/dashboard/applications/[id]`, `/dashboard/tenancies`, `/dashboard/tenancies/[id]`, `/dashboard/payments`, `/dashboard/payments/[id]`, `/dashboard/profile` |
 | Owner | `/dashboard/properties`, `/dashboard/properties/new` (4-step wizard), `/dashboard/properties/[id]`, `/dashboard/rooms/[id]`, `/dashboard/earnings` |
 | Admin | `/dashboard/admin`, `/dashboard/admin/users`, `/dashboard/admin/properties`, `/dashboard/admin/audit-logs` |
@@ -82,8 +83,8 @@ The app runs at http://localhost:3000.
 
 | Name | Used for |
 |---|---|
-| `BACKEND_API_URL` | API base URL, server-only (`https://roommate-hub-backend.vercel.app/api/v1` in production) |
-| `NEXT_PUBLIC_SITE_URL` | Public URL of this site, for metadata and Open Graph links |
+| `BACKEND_API_URL` | API base URL, server-only (`https://assignment-hub-api.vercel.app/api/v1` in production). The `/api/v1` suffix is required. |
+| `SITE_URL` | Server-only URL of this site, for metadata and Open Graph links (`https://roommate-hub-frontend.vercel.app` in production) |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google sign-in button (same client ID as the backend); optional |
 | `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | One-click admin demo login, server-only |
 | `DEMO_OWNER_EMAIL`, `DEMO_OWNER_PASSWORD` | One-click owner demo login, server-only |
@@ -124,20 +125,6 @@ src/
 ├── lib/               api client, session, schemas, types, formatting helpers, site constants
 ├── stores/            Zustand UI store
 └── proxy.ts           route protection and token refresh
-```
-
-## Submission
-
-```text
-Project Name            : RoomMate Hub: Housing & Roommate Platform
-Backend Repo            : https://github.com/Sakebul-islam/Assignment-6
-Frontend Repo           : (this repository)
-Live Backend URL        : https://roommate-hub-backend.vercel.app
-Live Frontend URL       : (add after deploying)
-API Documentation       : https://documenter.getpostman.com/view/43098158/2sBYPwWWtg
-Demo Video              : (add after recording)
-Demo Admin Email        : admin@roommatehub.com
-Demo Admin Password     : ********
 ```
 
 ## Author

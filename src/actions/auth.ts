@@ -10,7 +10,13 @@ import {
   saveProfile,
   saveTokens,
 } from "@/lib/session";
-import type { ActionState, AuthResult, Role, TokenPair } from "@/lib/types";
+import type {
+  ActionState,
+  AuthResult,
+  RegisterResult,
+  Role,
+  TokenPair,
+} from "@/lib/types";
 
 // E02
 export async function loginAction(
@@ -76,12 +82,12 @@ export async function demoLoginAction(role: Role): Promise<ActionState> {
   redirect(keys.home);
 }
 
-// E01
+// E01 — creates an unverified account and sends a Gmail OTP
 export async function registerAction(
   _state: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const response = await api<AuthResult>("/auth/register", {
+  const response = await api<RegisterResult>("/auth/register", {
     method: "POST",
     token: null,
     body: compact({
@@ -95,9 +101,39 @@ export async function registerAction(
   });
   if (!response.success) return toActionState(response);
 
+  redirect(`/register/verify?email=${encodeURIComponent(response.data.email)}`);
+}
+
+export async function verifyEmailOtpAction(
+  _state: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const response = await api<AuthResult>("/auth/email-otp/verify", {
+    method: "POST",
+    token: null,
+    body: {
+      email: text(formData, "email") ?? "",
+      code: text(formData, "code") ?? "",
+    },
+  });
+  if (!response.success) return toActionState(response);
+
   await saveTokens(response.data);
   await saveProfile(response.data.user);
   redirect("/dashboard");
+}
+
+export async function resendEmailOtpAction(
+  email: string,
+  _state: ActionState,
+  _formData: FormData,
+): Promise<ActionState> {
+  const response = await api<{ sent: boolean }>("/auth/email-otp/send", {
+    method: "POST",
+    token: null,
+    body: { email },
+  });
+  return toActionState(response);
 }
 
 // E03 — the ID token comes from Google Identity Services in the browser

@@ -5,6 +5,7 @@ import {
   applicationSchema,
   blockUserSchema,
   changePasswordSchema,
+  emailOtpSchema,
   endTenancySchema,
   loginSchema,
   noticeSchema,
@@ -21,6 +22,7 @@ type Params = Record<string, string>;
 const SCHEMAS = {
   login: () => loginSchema,
   register: () => registerSchema,
+  emailOtp: () => emailOtpSchema,
   profile: () => profileSchema,
   changePassword: () => changePasswordSchema,
   property: () => propertySchema,

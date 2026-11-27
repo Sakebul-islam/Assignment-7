@@ -51,6 +51,14 @@ export const loginSchema = z.object({
   next: z.string().optional(),
 });
 
+export const emailOtpSchema = z.object({
+  email: emailField,
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter the 6-digit verification code"),
+});
+
 export const registerSchema = z
   .object({
     name: z

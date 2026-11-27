@@ -9,7 +9,7 @@ import {
   param,
   type SearchParams,
 } from "@/components/common";
-import { EnumSelect } from "@/components/fields";
+import { EnumSelect, UuidFilter } from "@/components/fields";
 import { FilterBar, FilterField } from "@/components/filter-bar";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,7 @@ import { api } from "@/lib/api";
 import { dateTime, shortId } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import type { AuditLog } from "@/lib/types";
+import { isUuid } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Audit logs" };
 
@@ -61,12 +62,14 @@ async function AuditLogList({
 }) {
   await requireSession("ADMIN");
   const sp = await searchParams;
+  const actorId = param(sp, "actorId");
+  const validActorId = isUuid(actorId) ? actorId : undefined;
   const response = await api<AuditLog[]>("/admin/audit-logs", {
     query: {
       limit: 20,
       entity: param(sp, "entity"),
       action: param(sp, "action"),
-      actorId: param(sp, "actorId"),
+      actorId: validActorId,
       from: param(sp, "from"),
       to: param(sp, "to"),
       sortOrder: param(sp, "sortOrder"),
@@ -101,13 +104,12 @@ async function AuditLogList({
             placeholder="e.g. APPLICATION_APPROVED"
           />
         </FilterField>
-        <FilterField label="Actor ID" htmlFor="actorId" className="w-72">
-          <Input
-            id="actorId"
-            name="actorId"
-            defaultValue={param(sp, "actorId")}
-            placeholder="Paste an ID (optional)"
-          />
+        <FilterField
+          label="Actor UUID (optional)"
+          htmlFor="actorId"
+          className="w-72"
+        >
+          <UuidFilter id="actorId" name="actorId" defaultValue={validActorId} />
         </FilterField>
         <FilterField label="From" htmlFor="from">
           <Input
@@ -129,6 +131,12 @@ async function AuditLogList({
           />
         </FilterField>
       </FilterBar>
+
+      {actorId && !validActorId ? (
+        <p role="alert" className="text-sm text-destructive">
+          The actor UUID filter is invalid, so it was ignored.
+        </p>
+      ) : null}
 
       {!response.success ? (
         <ApiError statusCode={response.statusCode} message={response.message} />

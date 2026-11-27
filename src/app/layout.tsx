@@ -21,7 +21,7 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
 const siteDescription =
   "Find a verified room, reserve your seat and pay the move-in amount online. Owners list rooms seat by seat and approve tenants in one place.";
 

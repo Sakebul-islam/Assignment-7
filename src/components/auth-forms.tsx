@@ -5,7 +5,14 @@ import Script from "next/script";
 import { useRef, useTransition } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { toast } from "sonner";
-import { googleLoginAction, loginAction, registerAction } from "@/actions/auth";
+import {
+  googleLoginAction,
+  loginAction,
+  registerAction,
+  resendEmailOtpAction,
+  verifyEmailOtpAction,
+} from "@/actions/auth";
+import { ActionForm, SubmitButton } from "@/components/action-form";
 import {
   RhfPassword,
   RhfRadioCards,
@@ -137,6 +144,36 @@ export function RegisterForm({
         Admin accounts can't be created here.
       </p>
     </RhfForm>
+  );
+}
+
+export function VerifyEmailForm({ email }: { email: string }) {
+  return (
+    <div className="grid gap-5">
+      <RhfForm
+        schema={{ key: "emailOtp" }}
+        defaultValues={{ email, code: "" }}
+        action={verifyEmailOtpAction}
+        className="grid gap-5"
+      >
+        <input type="hidden" name="email" value={email} />
+        <RhfText
+          label="Verification code"
+          name="code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={6}
+          placeholder="000000"
+          autoFocus
+        />
+        <RhfSubmitButton className={submitClass}>Verify email</RhfSubmitButton>
+      </RhfForm>
+      <ActionForm action={resendEmailOtpAction.bind(null, email)}>
+        <SubmitButton variant="outline" className={submitClass}>
+          Resend code
+        </SubmitButton>
+      </ActionForm>
+    </div>
   );
 }
 

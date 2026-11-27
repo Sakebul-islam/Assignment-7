@@ -46,9 +46,15 @@ export type User = {
   gender: Gender | null;
   avatarUrl: string | null;
   role: Role;
-  status: UserStatus;
+  status: string;
+  emailVerified?: boolean;
   authProvider: "CREDENTIALS" | "GOOGLE";
   createdAt: string;
+};
+
+export type RegisterResult = {
+  email: string;
+  requiresEmailVerification: true;
 };
 
 export type AuthResult = {

@@ -38,6 +38,26 @@ type TextFieldProps = ComponentProps<typeof Input> & {
   hint?: ReactNode;
 };
 
+const UUID_PATTERN =
+  "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
+
+// Advanced optional filter. The server also ignores malformed UUIDs so shared
+// links can never turn a typo into a 400 response.
+export function UuidFilter(props: ComponentProps<typeof Input>) {
+  return (
+    <Input
+      inputMode="text"
+      autoComplete="off"
+      spellCheck={false}
+      maxLength={36}
+      pattern={UUID_PATTERN}
+      title="Paste a valid UUID, for example 01a21738-3c01-71a5-9f32-e53b64b5d208"
+      placeholder="Paste a UUID (optional)"
+      {...props}
+    />
+  );
+}
+
 export function TextField({
   label,
   name,

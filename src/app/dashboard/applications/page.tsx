@@ -11,7 +11,7 @@ import {
   type SearchParams,
   StatusBadge,
 } from "@/components/common";
-import { EnumSelect } from "@/components/fields";
+import { EnumSelect, UuidFilter } from "@/components/fields";
 import { FilterBar, FilterField } from "@/components/filter-bar";
 import { Input } from "@/components/ui/input";
 import {
@@ -29,6 +29,7 @@ import { APPLICATION_STATUSES } from "@/lib/constants";
 import { date, dateTime, label, money } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import type { Application } from "@/lib/types";
+import { isUuid } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Applications" };
 
@@ -55,10 +56,12 @@ async function ApplicationList({
 }) {
   const session = await requireSession();
   const sp = await searchParams;
+  const roomId = param(sp, "roomId");
+  const validRoomId = isUuid(roomId) ? roomId : undefined;
   const response = await api<Application[]>("/applications", {
     query: {
       status: param(sp, "status"),
-      roomId: param(sp, "roomId"),
+      roomId: validRoomId,
       searchTerm: param(sp, "searchTerm"),
       sortBy: param(sp, "sortBy"),
       sortOrder: param(sp, "sortOrder"),
@@ -83,15 +86,15 @@ async function ApplicationList({
             id="searchTerm"
             name="searchTerm"
             defaultValue={param(sp, "searchTerm")}
+            placeholder="Room or tenant name"
           />
         </FilterField>
-        <FilterField label="Room ID" htmlFor="roomId" className="w-72">
-          <Input
-            id="roomId"
-            name="roomId"
-            defaultValue={param(sp, "roomId")}
-            placeholder="Paste an ID (optional)"
-          />
+        <FilterField
+          label="Room UUID (optional)"
+          htmlFor="roomId"
+          className="w-72"
+        >
+          <UuidFilter id="roomId" name="roomId" defaultValue={validRoomId} />
         </FilterField>
         <FilterField label="Sort by" htmlFor="sortBy">
           <EnumSelect
@@ -110,6 +113,12 @@ async function ApplicationList({
           />
         </FilterField>
       </FilterBar>
+
+      {roomId && !validRoomId ? (
+        <p role="alert" className="text-sm text-destructive">
+          The room UUID filter is invalid, so it was ignored.
+        </p>
+      ) : null}
 
       {!response.success ? (
         <ApiError statusCode={response.statusCode} message={response.message} />
