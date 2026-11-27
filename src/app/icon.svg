@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="markGrad" x1="48" y1="32" x2="470" y2="486" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B3DF5"/>
+      <stop offset="0.55" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#B15CFF"/>
+    </linearGradient>
+    <linearGradient id="markShine" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#markGrad)"/>
+    <path d="M112 232L256 112L400 232" stroke="#F7F4EE" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="206" cy="292" r="32" fill="#F7F4EE"/>
+    <path d="M168 406V366A38 38 0 0 1 244 366V406Z" fill="#F7F4EE"/>
+    <circle cx="306" cy="292" r="32" fill="#C4B5FD"/>
+    <path d="M268 406V366A38 38 0 0 1 344 366V406Z" fill="#F7F4EE"/>
+</svg>
